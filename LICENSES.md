@@ -1,7 +1,7 @@
 # Icon library licenses
 
-sant.icons aggregates icons from 18 upstream libraries. Each library retains
-its own license. The sant.icons code (site, MCP, CLI, ingestion) is MIT;
+Icons aggregates icons from 18 upstream libraries. Each library retains
+its own license. The Icons code (site, MCP, CLI, ingestion) is MIT;
 the icons themselves are not.
 
 | Library | Slug | License | License URL |
@@ -27,7 +27,7 @@ the icons themselves are not.
 
 ## Attribution
 
-Each icon detail page on icons.sant.co.nz links to the icon's specific upstream
+Each icon detail page on icons.jeewan.me links to the icon's specific upstream
 license. The MCP server and CLI both expose `license` and `version` fields on
 every icon record so consumers can attribute correctly.
 
@@ -35,7 +35,7 @@ every icon record so consumers can attribute correctly.
 
 Devicon's brand-logo SVGs ship with hardcoded brand colors as part of their
 designs (e.g., the React logo's cyan, Node.js's green). When rendered in the
-sant.icons sidebar/spotlight at very small sizes we strip these colors so they
+Icons sidebar/spotlight at very small sizes we strip these colors so they
 render in the site palette. Inside the grid and detail pages — and in any SVG
 copied or downloaded — the original colors are preserved.
 

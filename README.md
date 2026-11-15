@@ -1,8 +1,8 @@
-# sant.icons
+# Icons
 
 > 71,000+ free open-source SVG icons across 18 libraries — one search bar, one URL.
 
-[icons.sant.co.nz](https://icons.sant.co.nz) · [Docs](https://icons.sant.co.nz/docs) · [MCP server](https://www.npmjs.com/package/@santicons/mcp) · [CLI](https://www.npmjs.com/package/@santicons/cli)
+[icons.jeewan.me](https://icons.jeewan.me) · [Docs](https://icons.jeewan.me/docs) · [MCP server](https://www.npmjs.com/package/@santicons/mcp) · [CLI](https://www.npmjs.com/package/@santicons/cli)
 
 Three surfaces for the same data:
 
@@ -109,7 +109,7 @@ Then `pnpm --filter @sant/ingestion run build && node packages/ingestion/dist/in
 ```json
 {
   "mcpServers": {
-    "sant-icons": {
+    "icons": {
       "command": "npx",
       "args": ["-y", "@santicons/mcp"]
     }
@@ -134,11 +134,11 @@ See [packages/cli/README.md](./packages/cli/README.md).
 For automation, code-gen, or building your own tools — fetch the JSON files directly:
 
 ```bash
-curl https://icons.sant.co.nz/index.json   # slim metadata, ~16 MB
-curl https://icons.sant.co.nz/svgs/lucide.json   # per-library SVGs
+curl https://icons.jeewan.me/index.json   # slim metadata, ~16 MB
+curl https://icons.jeewan.me/svgs/lucide.json   # per-library SVGs
 ```
 
-Full schema documented at [icons.sant.co.nz/docs](https://icons.sant.co.nz/docs#manifest).
+Full schema documented at [icons.jeewan.me/docs](https://icons.jeewan.me/docs#manifest).
 
 ---
 
@@ -146,6 +146,3 @@ Full schema documented at [icons.sant.co.nz/docs](https://icons.sant.co.nz/docs#
 
 MIT for the code itself. Each icon library retains its upstream license — see [`LICENSES.md`](./LICENSES.md). Every icon detail page on the site links to its specific license.
 
----
-
-Built by [Sant](https://sant.co.nz) — Christchurch, New Zealand.
