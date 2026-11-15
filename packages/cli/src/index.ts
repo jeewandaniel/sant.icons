@@ -8,7 +8,7 @@ const program = new Command();
 
 program
   .name("sant-icons")
-  .description("Search and fetch icons from sant.icons (19,000+ open-source SVG icons).")
+  .description("Search and fetch 19,000+ open-source SVG icons.")
   .version("0.1.0");
 
 program

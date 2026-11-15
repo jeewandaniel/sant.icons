@@ -57,5 +57,4 @@ npx sant-icons list --json
 
 ---
 
-Built by [Sant](https://sant.co.nz) — a web agency in Christchurch, New Zealand.
-Web: [icons.sant.co.nz](https://icons.sant.co.nz) · MCP: [@santicons/mcp](https://www.npmjs.com/package/@santicons/mcp)
+Web: [icons.jeewan.me](https://icons.jeewan.me) · MCP: [@santicons/mcp](https://www.npmjs.com/package/@santicons/mcp)

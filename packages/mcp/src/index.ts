@@ -18,7 +18,7 @@ const TOOLS = [
   {
     name: "search_icons",
     description:
-      "Search sant.icons for SVG icons by name, keyword, or category across 19,000+ icons spanning Lucide, Heroicons, Tabler, Phosphor, Bootstrap Icons, and Feather. Returns lightweight metadata (no SVG); call get_icon to retrieve the full SVG.",
+      "Search for SVG icons by name, keyword, or category across 19,000+ icons spanning Lucide, Heroicons, Tabler, Phosphor, Bootstrap Icons, and Feather. Returns lightweight metadata (no SVG); call get_icon to retrieve the full SVG.",
     inputSchema: searchInputSchema,
   },
   {
@@ -61,7 +61,7 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
 async function main() {
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  process.stderr.write("sant-icons MCP server ready\n");
+  process.stderr.write("Icons MCP server ready\n");
 }
 
 main().catch((err) => {

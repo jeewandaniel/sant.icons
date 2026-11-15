@@ -15,7 +15,7 @@ Add to your MCP config:
 ```json
 {
   "mcpServers": {
-    "sant-icons": {
+    "icons": {
       "command": "npx",
       "args": ["-y", "@santicons/mcp"]
     }
@@ -67,5 +67,4 @@ Returns all available libraries with counts, supported styles, license, and vers
 
 ---
 
-Built by [Sant](https://sant.co.nz) — a web agency in Christchurch, New Zealand.
-Web: [icons.sant.co.nz](https://icons.sant.co.nz) · CLI: [@santicons/cli](https://www.npmjs.com/package/@santicons/cli)
+Web: [icons.jeewan.me](https://icons.jeewan.me) · CLI: [@santicons/cli](https://www.npmjs.com/package/@santicons/cli)

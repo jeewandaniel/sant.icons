@@ -1,7 +1,7 @@
 {
   "name": "@santicons/cli",
   "version": "0.1.0",
-  "description": "Search and fetch icons from sant.icons (71,000+ open-source SVG icons) without leaving your terminal.",
+  "description": "Search and fetch 71,000+ open-source SVG icons without leaving your terminal.",
   "type": "module",
   "bin": {
     "sant-icons": "./dist/index.js"
@@ -22,5 +22,5 @@
   "keywords": ["icons", "svg", "cli", "design", "developer-tools"],
   "author": "Sant <hello@sant.co.nz> (https://sant.co.nz)",
   "license": "MIT",
-  "homepage": "https://icons.sant.co.nz"
+  "homepage": "https://icons.jeewan.me"
 }
