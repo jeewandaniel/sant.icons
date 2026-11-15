@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://icons.sant.co.nz/sitemap.xml",
-    host: "https://icons.sant.co.nz",
+    sitemap: "https://icons.jeewan.me/sitemap.xml",
+    host: "https://icons.jeewan.me",
   };
 }

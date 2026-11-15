@@ -30,7 +30,7 @@ interface IconifyInfo {
 export interface IconifySource {
   /** Iconify package slug (e.g. "mdi"). Loaded from @iconify-json/{slug}. */
   iconifySlug: string;
-  /** sant.icons internal library slug. */
+  /** Internal library slug. */
   slug: string;
   /** Display label. */
   label: string;

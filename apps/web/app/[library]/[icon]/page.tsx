@@ -13,7 +13,7 @@ interface Props {
   params: { library: string; icon: string };
 }
 
-const SITE = "https://icons.sant.co.nz";
+const SITE = "https://icons.jeewan.me";
 
 const LICENSE_URLS: Record<string, string> = {
   MIT: "https://opensource.org/licenses/MIT",
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!icon) return { title: "Not found" };
   const tagText = icon.tags.slice(0, 6).join(", ");
   return {
-    title: `${icon.name} icon — ${icon.libraryLabel} SVG | sant.icons`,
+    title: `${icon.name} icon — ${icon.libraryLabel} SVG | Icons`,
     description: `Free ${icon.name} SVG icon from ${icon.libraryLabel} (${icon.style} style, ${icon.license} licensed). Copy as SVG, JSX, or Vue. Download PNG. Tags: ${tagText}.`,
     keywords: [
       icon.name,
@@ -97,7 +97,7 @@ function buildJsonLd(icon: IconRecord) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "sant.icons", item: SITE },
+        { "@type": "ListItem", position: 1, name: "Icons", item: SITE },
         {
           "@type": "ListItem",
           position: 2,
@@ -155,8 +155,7 @@ export default async function IconPage({ params }: Props) {
       {/* Top nav */}
       <header className="border-b border-border-subtle px-6 py-3 flex items-center gap-3 text-[13px]">
         <Link href="/" className="font-mono font-bold text-[14px] tracking-tight">
-          <span className="text-accent">sant</span>
-          <span className="text-text-muted">.icons</span>
+          <span className="text-accent">icons</span>
         </Link>
         <span className="text-text-faint">/</span>
         <Link
@@ -250,7 +249,7 @@ export default async function IconPage({ params }: Props) {
               </pre>
             </div>
             <div>
-              <div className="text-[11px] text-text-muted mb-1.5">React (with @sant/icons)</div>
+              <div className="text-[11px] text-text-muted mb-1.5">React</div>
               <pre className="bg-bg-surface border border-border-subtle rounded-lg p-4 text-[11px] font-mono text-text-secondary overflow-x-auto">
                 {buildReactSnippet(icon)}
               </pre>
@@ -306,7 +305,7 @@ export default async function IconPage({ params }: Props) {
             {icon.libraryLabel}, an open-source icon set licensed under {icon.license}. Search for
             it as &quot;{icon.libraryLabel.toLowerCase()} {icon.name}&quot;, &quot;{icon.name}{" "}
             svg&quot;, or any of its tagged terms ({tagText}). The SVG is normalised to a 24×24
-            viewBox so you can drop it into any UI framework alongside other sant.icons icons
+            viewBox so you can drop it into any UI framework alongside the other icons here
             without scaling concerns.
           </p>
           <p>
@@ -327,18 +326,7 @@ export default async function IconPage({ params }: Props) {
       </main>
 
       <footer className="px-6 py-6 border-t border-border-subtle text-[12px] text-text-faint flex items-center justify-between">
-        <span>
-          built by{" "}
-          <a
-            href="https://sant.co.nz"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-text-secondary transition-colors"
-          >
-            sant.co.nz
-          </a>
-          {" "}— free, forever
-        </span>
+        <span>free, forever</span>
         <span className="font-mono">{icon.id}</span>
       </footer>
     </div>

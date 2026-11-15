@@ -23,7 +23,7 @@ export function Slider({ label, value, onChange, min, max, step = 1, unit = "", 
       </div>
       <input
         type="range"
-        className="sant-slider"
+        className="icons-slider"
         min={min}
         max={max}
         step={step}

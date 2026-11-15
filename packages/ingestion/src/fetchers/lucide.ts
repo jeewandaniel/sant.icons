@@ -17,7 +17,7 @@ interface LucideIconJson {
 async function getLatestTag(): Promise<string> {
   const headers: Record<string, string> = {
     "Accept": "application/vnd.github+json",
-    "User-Agent": "sant-icons-ingestion",
+    "User-Agent": "icons-ingestion",
   };
   if (process.env.GITHUB_TOKEN) {
     headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;

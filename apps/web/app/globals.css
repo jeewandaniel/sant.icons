@@ -28,7 +28,7 @@
   --icon-stroke: 1;
   --icon-svg-size: 32px;
 
-  /* Accent — sant.icons signature lime. Same hex on both themes for the
+  /* Accent — signature lime. Same hex on both themes for the
      bg-tint and badge surfaces; for text/borders we lean on a darker
      lime in light mode (see [data-theme="light"]) so it stays legible
      against white. */
@@ -136,7 +136,7 @@ input:focus, button:focus {
 }
 
 /* Slider — native range input restyled */
-input[type="range"].sant-slider {
+input[type="range"].icons-slider {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -145,7 +145,7 @@ input[type="range"].sant-slider {
   border-radius: 9999px;
   cursor: pointer;
 }
-input[type="range"].sant-slider::-webkit-slider-thumb {
+input[type="range"].icons-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 14px;
@@ -156,11 +156,11 @@ input[type="range"].sant-slider::-webkit-slider-thumb {
   cursor: grab;
   transition: transform 120ms;
 }
-input[type="range"].sant-slider:active::-webkit-slider-thumb {
+input[type="range"].icons-slider:active::-webkit-slider-thumb {
   transform: scale(1.1);
   cursor: grabbing;
 }
-input[type="range"].sant-slider::-moz-range-thumb {
+input[type="range"].icons-slider::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 9999px;
@@ -168,7 +168,7 @@ input[type="range"].sant-slider::-moz-range-thumb {
   border: 2px solid var(--color-bg-base);
   cursor: grab;
 }
-input[type="range"].sant-slider:disabled {
+input[type="range"].icons-slider:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }

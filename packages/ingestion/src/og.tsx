@@ -51,8 +51,7 @@ function svgToDataUri(svg: string): string {
 function Header() {
   return (
     <div style={{ display: "flex", alignItems: "center", fontSize: 28, gap: 0 }}>
-      <span style={{ color: PALETTE.accent, fontWeight: 700, letterSpacing: "-0.02em" }}>sant</span>
-      <span style={{ color: PALETTE.textFaint }}>.icons</span>
+      <span style={{ color: PALETTE.accent, fontWeight: 700, letterSpacing: "-0.02em" }}>icons</span>
     </div>
   );
 }

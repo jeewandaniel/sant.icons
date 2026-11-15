@@ -19,19 +19,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const license = icons[0].license;
   const ogImage = `/og/${params.library}.png`;
   return {
-    title: `${label} icons — ${icons.length.toLocaleString()} free SVGs | sant.icons`,
+    title: `${label} icons — ${icons.length.toLocaleString()} free SVGs | Icons`,
     description: `Browse all ${icons.length.toLocaleString()} ${label} icons. Free, ${license}-licensed SVG icons. Copy SVG, JSX, or Vue. Download PNG. Zero login.`,
-    alternates: { canonical: `https://icons.sant.co.nz/${params.library}` },
+    alternates: { canonical: `https://icons.jeewan.me/${params.library}` },
     openGraph: {
-      title: `${label} — sant.icons`,
+      title: `${label} — Icons`,
       description: `${icons.length.toLocaleString()} free ${label} SVG icons.`,
-      url: `https://icons.sant.co.nz/${params.library}`,
+      url: `https://icons.jeewan.me/${params.library}`,
       type: "website",
-      images: [{ url: ogImage, width: 1200, height: 630, alt: `${label} icons on sant.icons` }],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${label} icons` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${label} — sant.icons`,
+      title: `${label} — Icons`,
       description: `${icons.length.toLocaleString()} free ${label} SVG icons.`,
       images: [ogImage],
     },
@@ -48,8 +48,7 @@ export default async function LibraryPage({ params }: Props) {
     <div className="min-h-screen bg-bg-base">
       <div className="border-b border-border-subtle px-6 py-3 flex items-center gap-4">
         <Link href="/" className="text-[13px] font-bold tracking-tightest">
-          <span className="text-accent">sant</span>
-          <span className="text-text-muted">.icons</span>
+          <span className="text-accent">icons</span>
         </Link>
         <span className="text-text-faint">/</span>
         <span className="text-text-secondary text-[12px]">{label}</span>
@@ -83,10 +82,7 @@ export default async function LibraryPage({ params }: Props) {
         ))}
       </div>
       <footer className="px-6 py-4 text-text-faint text-[10px] tracking-wider2 border-t border-border-subtle">
-        built by{" "}
-        <a href="https://sant.co.nz" className="hover:text-text-muted" target="_blank" rel="noreferrer">
-          sant.co.nz
-        </a>
+        free, forever
       </footer>
     </div>
   );

@@ -5,13 +5,13 @@ import { getLibraries, getManifestStats } from "@/lib/manifest-server";
 export async function generateMetadata(): Promise<Metadata> {
   const { approxIcons, libraryCount } = await getManifestStats();
   return {
-    title: "Docs — sant.icons",
-    description: `Install the sant.icons MCP server, CLI, or use the static JSON manifest directly. ${approxIcons} free SVG icons across ${libraryCount} libraries.`,
-    alternates: { canonical: "https://icons.sant.co.nz/docs" },
+    title: "Docs — Icons",
+    description: `Install the Icons MCP server, CLI, or use the static JSON manifest directly. ${approxIcons} free SVG icons across ${libraryCount} libraries.`,
+    alternates: { canonical: "https://icons.jeewan.me/docs" },
     openGraph: {
-      title: "Docs — sant.icons",
+      title: "Docs — Icons",
       description: `MCP server, CLI, and manifest API for ${approxIcons} free SVG icons.`,
-      url: "https://icons.sant.co.nz/docs",
+      url: "https://icons.jeewan.me/docs",
       type: "article",
       images: [{ url: "/og/home.png", width: 1200, height: 630 }],
     },
@@ -37,8 +37,7 @@ export default async function DocsPage() {
       {/* Top nav */}
       <header className="border-b border-border-subtle px-7 py-4 flex items-center justify-between">
         <Link href="/" className="font-mono font-bold text-[15px] tracking-tight">
-          <span className="text-accent">sant</span>
-          <span className="text-text-muted">.icons</span>
+          <span className="text-accent">icons</span>
         </Link>
         <nav className="flex items-center gap-1 text-[13px] text-text-secondary">
           <Link
@@ -78,9 +77,9 @@ export default async function DocsPage() {
         {/* Hero */}
         <h1 className="text-[40px] font-semibold tracking-tight">Docs</h1>
         <p className="mt-3 text-[16px] text-text-secondary leading-relaxed">
-          Three ways to use sant.icons in your work — the web browser at{" "}
+          Three ways to use these icons in your work — the web browser at{" "}
           <Link href="/" className="text-text-primary underline decoration-text-faint underline-offset-4 hover:text-accent transition-colors">
-            icons.sant.co.nz
+            icons.jeewan.me
           </Link>{" "}
           for designers, the MCP server for AI coding assistants, and the CLI for terminal use.
           All free, all open source.
@@ -112,7 +111,7 @@ export default async function DocsPage() {
           <div className="grid sm:grid-cols-3 gap-3 mt-5">
             <QuickCard
               label="Browser"
-              command="icons.sant.co.nz"
+              command="icons.jeewan.me"
               detail="Search, customise, copy / download. No login."
               href="/"
               external={false}
@@ -145,7 +144,7 @@ export default async function DocsPage() {
           <p className="text-[14px]">Add to your MCP config:</p>
           <Code lang="json">{`{
   "mcpServers": {
-    "sant-icons": {
+    "icons": {
       "command": "npx",
       "args": ["-y", "@santicons/mcp"]
     }
@@ -188,7 +187,7 @@ npx sant-icons list --json                   # JSON output for scripting`}</Code
         <Section id="manifest" title="JSON manifest API">
           <p>
             For automation, fetchers, or code-gen — read the manifest directly. The site is 100%
-            static, so these are CDN-cached JSON files served from the icons.sant.co.nz origin.
+            static, so these are CDN-cached JSON files served from the icons.jeewan.me origin.
           </p>
 
           <h3 className="mt-6 mb-2 text-[14px] font-semibold tracking-wide">Endpoints</h3>
@@ -339,7 +338,7 @@ npx sant-icons list --json                   # JSON output for scripting`}</Code
         {/* License */}
         <Section id="license" title="License">
           <p>
-            sant.icons (the site, MCP server, CLI, and ingestion code) is released under the MIT
+            Icons (the site, MCP server, CLI, and ingestion code) is released under the MIT
             license.
           </p>
           <p>
@@ -353,18 +352,7 @@ npx sant-icons list --json                   # JSON output for scripting`}</Code
       </main>
 
       <footer className="px-6 py-8 border-t border-border-subtle text-[12px] text-text-faint flex items-center justify-between">
-        <span>
-          built by{" "}
-          <a
-            href="https://sant.co.nz"
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-text-secondary transition-colors"
-          >
-            sant.co.nz
-          </a>
-          {" "}— Christchurch, New Zealand
-        </span>
+        <span>free, forever</span>
         <Link href="/" className="hover:text-text-secondary transition-colors">
           ← back to icons
         </Link>

@@ -84,7 +84,7 @@ const FETCHERS: { label: string; run: () => Promise<IconRecord[]> }[] = [
   })),
 ];
 
-const SITE_URL = "https://icons.sant.co.nz";
+const SITE_URL = "https://icons.jeewan.me";
 const SITEMAP_CHUNK = 40_000;
 
 function escapeXml(s: string): string {

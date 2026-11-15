@@ -13,8 +13,6 @@ export function StatusBar({ total, visible, selectedName }: StatusBarProps) {
   return (
     <footer className="border-t border-border-subtle bg-bg-base px-7 py-3 flex items-center justify-between text-[12px] text-text-muted">
       <div className="flex items-center gap-2">
-        <span className="font-mono text-text-secondary">sant.co.nz</span>
-        <span className="text-text-faint">·</span>
         <span>free, forever</span>
       </div>
       <div className="flex items-center gap-5">
