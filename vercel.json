@@ -8,5 +8,39 @@
   "cleanUrls": true,
   "github": {
     "silent": true
-  }
+  },
+  "headers": [
+    {
+      "source": "/index.json",
+      "has": [
+        {
+          "type": "query",
+          "key": "catalogue",
+          "value": "[0-9a-f]{24}"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/svgs/:file",
+      "has": [
+        {
+          "type": "query",
+          "key": "catalogue",
+          "value": "[0-9a-f]{24}"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ]
 }

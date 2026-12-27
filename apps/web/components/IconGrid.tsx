@@ -3,6 +3,7 @@
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { IconRecord } from "@/lib/types";
+import { loadLibrary } from "@/lib/svg-cache";
 import { IconCell } from "./IconCell";
 
 interface IconGridProps {
@@ -45,6 +46,16 @@ export function IconGrid({ icons, selectedId, onSelect }: IconGridProps) {
       return { key: row.key, index: row.index, top: row.start, slice };
     });
   }, [items, icons, cols]);
+
+  useEffect(() => {
+    if (!width) return;
+    const libraries = new Set(visibleRows.flatMap((row) => row.slice.map((icon) => icon.library)));
+    for (const library of libraries) {
+      void loadLibrary(library).catch(() => {
+        // Leave placeholders rendered. Selecting an icon can retry the request.
+      });
+    }
+  }, [visibleRows, width]);
 
   return (
     <div ref={parentRef} className="flex-1 overflow-auto bg-border-subtle">

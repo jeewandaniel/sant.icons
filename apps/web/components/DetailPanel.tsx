@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import type { IconRecord } from "@/lib/types";
 import { customiseSvg } from "@/lib/export";
 import { getServerVersion, getSvg, getVersion, loadLibrary, subscribe } from "@/lib/svg-cache";
@@ -48,10 +48,18 @@ export function DetailPanel({
 }: DetailPanelProps) {
   useSyncExternalStore(subscribe, getVersion, getServerVersion);
 
+  const [failedId, setFailedId] = useState<string | null>(null);
+  useEffect(() => {
+    if (!icon) return;
+    let active = true;
+    setFailedId(null);
+    void loadLibrary(icon.library).catch(() => {
+      if (active) setFailedId(icon.id);
+    });
+    return () => { active = false; };
+  }, [icon]);
+
   const cachedSvg = icon ? getSvg(icon.library, icon.name) : null;
-  if (icon && !cachedSvg) {
-    void loadLibrary(icon.library);
-  }
   const fullIcon = icon && cachedSvg ? withSvg(icon, cachedSvg) : null;
 
   return (
@@ -73,7 +81,7 @@ export function DetailPanel({
                 }}
               />
             ) : icon ? (
-              <span className="text-text-muted text-[12px]">loading…</span>
+              <span className="text-text-muted text-[12px]">{failedId === icon.id ? "Could not load icon" : "loading…"}</span>
             ) : (
               <div className="text-center px-4">
                 <div className="text-text-secondary text-[13px]">Select an icon to start</div>

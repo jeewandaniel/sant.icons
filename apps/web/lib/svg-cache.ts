@@ -1,3 +1,5 @@
+import { catalogueUrl } from "./catalogue-url";
+
 // Lazy per-library SVG cache. Boot-time we have only metadata; SVG strings are
 // fetched per library on first need, cached, and broadcast to subscribers.
 
@@ -26,28 +28,16 @@ export async function loadLibrary(library: string): Promise<LibraryChunk> {
   if (pending) return pending;
 
   const promise = (async () => {
-    const res = await fetch(`/svgs/${library}.json`, { cache: "no-cache" });
+    const res = await fetch(catalogueUrl(`/svgs/${library}.json`));
     if (!res.ok) throw new Error(`Failed to load svgs/${library}.json: ${res.status}`);
     const chunk: LibraryChunk = await res.json();
     chunks.set(library, chunk);
-    inflight.delete(library);
     notify();
     return chunk;
-  })();
+  })().finally(() => inflight.delete(library));
 
   inflight.set(library, promise);
   return promise;
-}
-
-export function loadAllLibraries(slugs: string[]): void {
-  // Fire all in parallel. They populate the cache as they complete.
-  for (const slug of slugs) {
-    if (!chunks.has(slug) && !inflight.has(slug)) {
-      void loadLibrary(slug).catch((err) => {
-        console.error(`[svg-cache] failed to load ${slug}:`, err);
-      });
-    }
-  }
 }
 
 // React subscription primitive

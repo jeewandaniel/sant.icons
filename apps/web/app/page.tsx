@@ -9,7 +9,7 @@ import { StatusBar } from "@/components/StatusBar";
 import { loadManifest, summariseStyles } from "@/lib/icons";
 import { search, type Filters } from "@/lib/search";
 import { copyText, customiseSvg, downloadBlob, svgToPngBlob, toReact, toVue } from "@/lib/export";
-import { getSvg, loadAllLibraries, loadLibrary } from "@/lib/svg-cache";
+import { getSvg, loadLibrary } from "@/lib/svg-cache";
 import type { IconRecord, LibrarySummary } from "@/lib/types";
 
 interface ManifestState {
@@ -66,7 +66,6 @@ export default function HomePage() {
           libraries: m.libraries,
           styles: summariseStyles(m.icons),
         });
-        loadAllLibraries(m.libraries.map((l) => l.slug));
 
         // Honour ?focus=<icon-id> so detail pages can deep-link back into the
         // live editor with the right icon already selected.
@@ -76,8 +75,6 @@ export default function HomePage() {
             const target = m.icons.find((i) => i.id === focusId);
             if (target) {
               setSelected(target);
-              // Pre-load just that library so the preview renders without delay.
-              void loadLibrary(target.library);
               // Clean the URL so reloads don't keep snapping back.
               window.history.replaceState({}, "", "/");
             }
@@ -119,9 +116,18 @@ export default function HomePage() {
     async (kind: Format, action: "copy" | "download", iconArg?: IconRecord | null) => {
       const target = iconArg ?? selected;
       if (!target) return;
-      const svg = getSvg(target.library, target.name);
+      let svg = getSvg(target.library, target.name);
       if (!svg) {
-        void loadLibrary(target.library);
+        try {
+          const chunk = await loadLibrary(target.library);
+          svg = chunk[target.name] ?? null;
+        } catch {
+          flash("Could not load icon. Try again.");
+          return;
+        }
+      }
+      if (!svg) {
+        flash("Icon unavailable");
         return;
       }
       // Use whichever set is "in scope" — local if an icon is selected,
@@ -270,11 +276,12 @@ export default function HomePage() {
             selectedId={selected?.id ?? null}
             onSelect={(icon) => {
               // Click again on the already-selected icon → deselect.
-              setSelected((prev) => {
-                if (prev?.id === icon.id) return null;
+              if (selected?.id === icon.id) {
+                setSelected(null);
+              } else {
+                setSelected(icon);
                 void handleAction("svg", "copy", icon);
-                return icon;
-              });
+              }
             }}
           />
           <DetailPanel

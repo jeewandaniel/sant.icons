@@ -1,3 +1,4 @@
+import { catalogueUrl } from "./catalogue-url";
 import type { IconRecord, LibrarySummary, ManifestData } from "./types";
 
 // Slim record: every IconRecord field except `svg`.
@@ -10,7 +11,7 @@ export async function loadManifest(): Promise<ManifestData> {
   if (cache) return cache;
   if (pending) return pending;
   pending = (async () => {
-    const res = await fetch("/index.json", { cache: "no-cache" });
+    const res = await fetch(catalogueUrl("/index.json"));
     if (!res.ok) throw new Error(`Failed to load index.json: ${res.status}`);
     const meta: IconMeta[] = await res.json();
     // Keep IconRecord shape with svg as empty string — actual SVG resolved via svg-cache
